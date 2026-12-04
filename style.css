@@ -1,0 +1,101 @@
+/* Christmas quiz styles.
+[hidden]{display:none!important}
+   Deep holly green, berry red, gold and snow white.
+   Player screens use big Atkinson Hyperlegible text for easy reading. */
+:root{
+  --green:#0f3d2a; --green2:#14523a; --red:#c8102e; --gold:#f2c14e; --blue:#1d4e89;
+  --snow:#fffdf7; --ink:#14201a; --muted:#cfe3d6;
+  --title:"Mountains of Christmas", Georgia, serif;
+  --body:"Atkinson Hyperlegible", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--green);color:var(--snow);font:18px/1.4 var(--body);
+  overflow-x:clip;-webkit-text-size-adjust:100%;
+  background-image:radial-gradient(circle at 20% 0%,#1d6b48 0,transparent 55%),radial-gradient(circle at 100% 100%,#2a0b10 0,transparent 50%);
+  background-attachment:fixed}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
+  background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(3px 3px at 120px 80px,#fff,transparent),radial-gradient(2px 2px at 220px 150px,#fff,transparent),radial-gradient(3px 3px at 60px 200px,#fff,transparent),radial-gradient(2px 2px at 170px 260px,#fff,transparent);
+  background-size:260px 300px;animation:fall 18s linear infinite}
+@keyframes fall{to{background-position:40px 300px}}
+@media (prefers-reduced-motion:reduce){#snow{animation:none}}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;
+  padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+  min-height:100%;display:flex;flex-direction:column;gap:16px}
+h1,h2,.fest{font-family:var(--title);font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,10vw,56px);color:var(--gold)}
+h2{font-size:clamp(30px,8vw,44px)}
+p{margin:0}
+.center{text-align:center}.pad{padding:24px 0}
+.big{font-size:clamp(26px,7vw,38px);font-weight:700;line-height:1.2}
+.huge{font-size:clamp(48px,16vw,96px);font-weight:700;line-height:1}
+.muted{color:var(--muted)}
+.small{font-size:15px}
+.card{background:var(--snow);color:var(--ink);border-radius:20px;padding:18px 20px;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.card.dark{background:rgba(0,0,0,.25);color:var(--snow);box-shadow:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grow{flex:1}
+button{font:inherit;cursor:pointer;border:0;border-radius:16px;min-height:52px;padding:12px 20px;font-weight:700;color:var(--ink);background:var(--snow)}
+button:focus-visible,input:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+button.primary{background:var(--red);color:#fff;font-size:22px;min-height:64px;box-shadow:0 5px 0 #7d0a1c}
+button.gold{background:var(--gold);color:var(--ink);box-shadow:0 5px 0 #a47c1d}
+button.ghost{background:transparent;color:var(--snow);border:2px solid rgba(255,255,255,.4)}
+button:active{transform:translateY(2px)}
+button:disabled{opacity:.45}
+input{font:inherit;font-size:28px;font-weight:700;width:100%;padding:14px 16px;border-radius:14px;border:3px solid var(--gold);background:#fff;color:var(--ink);text-align:center}
+.stack{display:flex;flex-direction:column;gap:12px}
+
+/* Big answer buttons */
+.answers{display:flex;flex-direction:column;gap:14px;flex:1}
+.ans{display:flex;align-items:center;gap:16px;text-align:left;width:100%;min-height:96px;flex:1;
+  font-size:clamp(24px,7vw,38px);line-height:1.15;padding:14px 18px;border-radius:22px;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.ans svg{flex:none;width:44px;height:44px}
+.c0{background:var(--red)}.c1{background:#0a7a40}.c2{background:var(--gold);color:var(--ink)}.c3{background:var(--blue)}
+.ans.chosen{outline:6px solid #fff;outline-offset:3px}
+.ans.dim{opacity:.35}
+.ans.right{outline:6px solid var(--gold);outline-offset:3px}
+
+/* Player screens */
+.status{border-radius:26px;padding:28px 20px;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;flex:1}
+.status.wait{background:rgba(0,0,0,.28)}
+.status.now{background:var(--gold);color:var(--ink);padding:14px;flex:none}
+.status.good{background:#0a7a40}
+.status.bad{background:rgba(0,0,0,.28)}
+.qtext{font-size:clamp(22px,6vw,32px);font-weight:700;line-height:1.25}
+.said{font-size:clamp(26px,7vw,40px);font-style:italic}
+.pic{width:100%;border-radius:16px;display:block;background:#000;max-height:38vh;object-fit:contain}
+
+/* Portraits and scoreboard */
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
+.who button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;font-size:26px}
+.portrait{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:5px solid var(--gold);background:#fff}
+.board{display:flex;flex-direction:column;gap:12px}
+.place{display:flex;align-items:center;gap:14px;background:var(--snow);color:var(--ink);border-radius:20px;padding:10px 14px}
+.place .portrait{width:clamp(64px,22vw,110px);flex:none}
+.place .nm{font-size:clamp(24px,6.5vw,34px);font-weight:700;flex:1}
+.place .pts{font-size:clamp(34px,10vw,56px);font-weight:700;color:var(--red);white-space:nowrap}
+.place.first{background:var(--gold)}
+.place .medal{font-family:var(--title);font-size:22px;color:var(--green)}
+
+/* Quiz master */
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px;color:var(--muted)}
+.code{font-size:clamp(56px,18vw,96px);font-weight:700;letter-spacing:.12em;color:var(--gold);line-height:1}
+.qr{background:#fff;border-radius:16px;padding:10px;width:min(240px,70vw);margin:0 auto}
+.qr img{width:100%;display:block;image-rendering:pixelated}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.25);border-radius:40px;padding:4px 14px 4px 4px;font-weight:700}
+.chip img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:#fff}
+.chip.done{background:#0a7a40}
+.chip.off{opacity:.5}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;color:#fff;font-weight:700;font-size:20px}
+.opt.c2{color:var(--ink)}
+.opt .pickers{margin-left:auto;font-size:15px;font-weight:400;text-align:right}
+.opt.right{outline:4px solid #fff}
+.opt.wrong{opacity:.4}
+.note{background:rgba(242,193,78,.18);border-left:5px solid var(--gold);padding:10px 14px;border-radius:8px;font-size:16px}
+.adj{display:flex;gap:6px}
+.adj button{min-height:44px;min-width:44px;padding:0 10px;font-size:22px}
+.footer{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+#banner{position:fixed;top:0;left:0;right:0;z-index:5;background:var(--red);color:#fff;text-align:center;padding:10px;font-weight:700;font-size:18px}
+.home h1{font-size:clamp(44px,13vw,72px)}
+.tree{width:120px;margin:0 auto;display:block}
