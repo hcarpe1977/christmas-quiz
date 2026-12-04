@@ -21,8 +21,8 @@ window.QUIZ_SETTINGS = {
      portrait files in the "portraits" folder for the AI Christmas
      portraits when they are ready. */
   family: [
-    { name: "Mum",    portrait: "portraits/player1.svg" },
-    { name: "Auntie", portrait: "portraits/player2.svg" },
+    { name: "Cattie", portrait: "portraits/player1.svg" },
+    { name: "Saz",    portrait: "portraits/player2.svg" },
     { name: "Granny", portrait: "portraits/player3.svg" }
   ],
 
@@ -124,12 +124,12 @@ window.QUIZ_ROUNDS = [
     intro: "We asked the family some questions. Who gave this answer?",
     whoSaidIt: true,
     questions: [
-      { q: "Favourite Christmas film:",       said: "(answer to collect)", by: "Mum" },
+      { q: "Favourite Christmas film:",       said: "(answer to collect)", by: "Cattie" },
       { q: "Worst present ever received:",    said: "(answer to collect)", by: "Granny" },
-      { q: "Earliest Christmas memory:",      said: "(answer to collect)", by: "Auntie" },
+      { q: "Earliest Christmas memory:",      said: "(answer to collect)", by: "Saz" },
       { q: "Best thing on the Christmas dinner plate:", said: "(answer to collect)", by: "Granny" },
-      { q: "Best present ever received:",     said: "(answer to collect)", by: "Auntie" },
-      { q: "The Christmas tradition I'd never give up:", said: "(answer to collect)", by: "Mum" }
+      { q: "Best present ever received:",     said: "(answer to collect)", by: "Saz" },
+      { q: "The Christmas tradition I'd never give up:", said: "(answer to collect)", by: "Cattie" }
     ]
   },
 
