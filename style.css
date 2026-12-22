@@ -101,3 +101,4 @@ input{font:inherit;font-size:28px;font-weight:700;width:100%;padding:14px 16px;b
 .tree{width:120px;margin:0 auto;display:block}
 .said.long{font-size:clamp(20px,5.5vw,26px)}
 .answers.tight .ans{min-height:72px}
+.place.first .portrait{border-color:#fff}

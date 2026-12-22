@@ -21,9 +21,9 @@ window.QUIZ_SETTINGS = {
      portrait files in the "portraits" folder for the AI Christmas
      portraits when they are ready. */
   family: [
-    { name: "Cattie", portrait: "portraits/player1.svg" },
-    { name: "Saz",    portrait: "portraits/player2.svg" },
-    { name: "Granny", portrait: "portraits/player3.svg" }
+    { name: "Cattie", portrait: "portraits/cattie.jpg" },
+    { name: "Saz",    portrait: "portraits/saz.jpg" },
+    { name: "Granny", portrait: "portraits/granny.jpg" }
   ],
 
   /* Show the question text on the players' phones as well as the
