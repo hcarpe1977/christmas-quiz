@@ -67,16 +67,14 @@ window.QUIZ_ROUNDS = [
     intro: "Pictures, famous moments and clues. Name the film.",
     questions: [
       { q: "Which film is this still from?",
-        image: "images/film1.svg",
-        imageNote: "Use a still of James Stewart as George Bailey running through snowy Bedford Falls.",
+        image: "images/film1.jpg",
         options: ["Miracle on 34th Street", "It's a Wonderful Life", "Holiday Inn", "Christmas in Connecticut"], answer: 2,
         note: "It's a Wonderful Life, 1946." },
       { q: "In which film does a boy left behind on a family holiday fool burglars with booby traps all over the house?",
         options: ["Home Alone", "Jingle All the Way", "The Santa Clause", "Elf"], answer: 1,
         note: "Home Alone, 1990. Macaulay Culkin was ten." },
       { q: "Which film is this still from?",
-        image: "images/film2.svg",
-        imageNote: "Use a still of the snowman and the boy flying over the snowy countryside.",
+        image: "images/film2.jpg",
         options: ["Frosty the Snowman", "The Polar Express", "The Snowman", "Father Christmas"], answer: 3,
         note: "Raymond Briggs' The Snowman, first shown on Channel 4 in 1982." },
       { q: "In which film does a Prime Minister go door to door looking for the girl who used to bring the tea at Number 10?",
@@ -86,8 +84,7 @@ window.QUIZ_ROUNDS = [
         options: ["Holiday Inn", "Going My Way", "White Christmas", "The Bells of St Mary's"], answer: 3,
         note: "White Christmas, 1954." },
       { q: "Which film is this still from?",
-        image: "images/film3.svg",
-        imageNote: "Use a still of Michael Caine as Scrooge standing beside Kermit the Frog.",
+        image: "images/film3.jpg",
         options: ["Scrooge", "Scrooged", "A Christmas Carol", "The Muppet Christmas Carol"], answer: 4,
         note: "The Muppet Christmas Carol, 1992." }
     ]
