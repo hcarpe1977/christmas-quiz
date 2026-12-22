@@ -99,3 +99,5 @@ input{font:inherit;font-size:28px;font-weight:700;width:100%;padding:14px 16px;b
 #banner{position:fixed;top:0;left:0;right:0;z-index:5;background:var(--red);color:#fff;text-align:center;padding:10px;font-weight:700;font-size:18px}
 .home h1{font-size:clamp(44px,13vw,72px)}
 .tree{width:120px;margin:0 auto;display:block}
+.said.long{font-size:clamp(20px,5.5vw,26px)}
+.answers.tight .ans{min-height:72px}

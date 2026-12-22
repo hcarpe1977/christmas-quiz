@@ -116,20 +116,33 @@ window.QUIZ_ROUNDS = [
   },
 
   /* ---------------------------------------------------------------- */
-  /* WHO SAID IT? Put each person's real answer in "said", and their
-     name (exactly as in the family list above) in "by". The answer
-     buttons are the three family names automatically. */
+  /* WHO SAID IT? Granny's children answered six questions. For each
+     one, "said" is the answer, "by" is who said it, and "options" are
+     the four names shown on the buttons. "by" must be one of the four,
+     spelled the same way. */
   {
     title: "Who said it?",
-    intro: "We asked the family some questions. Who gave this answer?",
+    intro: "We asked Granny's children some questions. Which of them gave this answer?",
     whoSaidIt: true,
     questions: [
-      { q: "Favourite Christmas film:",       said: "(answer to collect)", by: "Cattie" },
-      { q: "Worst present ever received:",    said: "(answer to collect)", by: "Granny" },
-      { q: "Earliest Christmas memory:",      said: "(answer to collect)", by: "Saz" },
-      { q: "Best thing on the Christmas dinner plate:", said: "(answer to collect)", by: "Granny" },
-      { q: "Best present ever received:",     said: "(answer to collect)", by: "Saz" },
-      { q: "The Christmas tradition I'd never give up:", said: "(answer to collect)", by: "Cattie" }
+      { q: "Favourite Christmas film:",
+        said: "Home Alone, mainly as I can't think of any other Christmas ones",
+        by: "Simon", options: ["Charlotte", "Simon", "Ben", "Rob"] },
+      { q: "Worst present ever received:",
+        said: "An ironing board",
+        by: "Ben", options: ["James", "Rob", "Simon", "Ben"] },
+      { q: "Earliest Christmas memory:",
+        said: "Church with Grandpa and the 'headless' vicar",
+        by: "Charlotte", options: ["Charlotte", "James", "Rob", "Simon"] },
+      { q: "Best thing on the Christmas dinner plate:",
+        said: "Turkey dark meat, although chipolatas, sprouts, roast potatoes, roast parsnips, cauliflower in white sauce, sautéed carrots and even the white meat take some beating",
+        by: "Simon", options: ["Ben", "Charlotte", "Simon", "James"] },
+      { q: "Best present ever received:",
+        said: "A camera",
+        by: "James", options: ["Rob", "James", "Charlotte", "Ben"] },
+      { q: "The Christmas tradition I'd never give up:",
+        said: "Having to go on a diet, having eaten and, in the older days, drunk too much",
+        by: "Rob", options: ["Simon", "Ben", "James", "Rob"] }
     ]
   },
 

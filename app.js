@@ -50,8 +50,8 @@ function norm(q, round, key){
   const o = { key, q: q.q, image: q.image || '', imageNote: q.imageNote || '', note: q.note || '', said: '', type: 'choice', options: [], right: [] };
   if (round.whoSaidIt){
     o.type = 'who'; o.said = q.said || '';
-    o.options = FAMILY.map(p => p.name);
-    const i = FAMILY.findIndex(p => keyOf(p.name) === keyOf(q.by));
+    o.options = (q.options || round.names || FAMILY.map(p => p.name)).map(String);
+    const i = o.options.findIndex(n => keyOf(n) === keyOf(q.by));
     o.right = i >= 0 ? [i] : [];
     o.note = q.by ? 'It was ' + q.by + '.' + (q.note ? ' ' + q.note : '') : '';
   } else if (round.closest){
@@ -378,9 +378,9 @@ function playerRender(){
   if (v.phase === 'question'){
     app.innerHTML = `<div class="status now"><p class="big">Answer now</p></div>
       ${v.q ? `<p class="qtext">${esc(v.q)}</p>` : ''}
-      ${v.said ? `<p class="said">“${esc(v.said)}”</p>` : ''}
+      ${v.said ? `<p class="said${v.said.length > 70 ? ' long' : ''}">“${esc(v.said)}”</p>` : ''}
       ${v.image ? `<img class="pic" src="${esc(v.image)}" alt="">` : ''}
-      <div class="answers">${v.options.map((o,i) => `<button class="ans c${i} ${v.mine === i ? 'chosen' : v.mine != null ? 'dim' : ''}" data-i="${i}">${SHAPES[i]}<span>${esc(o)}</span></button>`).join('')}</div>
+      <div class="answers${v.said && v.said.length > 70 ? ' tight' : ''}">${v.options.map((o,i) => `<button class="ans c${i} ${v.mine === i ? 'chosen' : v.mine != null ? 'dim' : ''}" data-i="${i}">${SHAPES[i]}<span>${esc(o)}</span></button>`).join('')}</div>
       ${v.mine != null ? '<p class="big center">Got it! Tap another to change.</p>' : ''}${foot}`;
     app.querySelectorAll('[data-i]').forEach(b => b.onclick = () => {
       const i = Number(b.dataset.i); v.mine = i; playerRender();
