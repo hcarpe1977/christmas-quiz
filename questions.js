@@ -26,6 +26,10 @@ window.QUIZ_SETTINGS = {
     { name: "Granny", portrait: "portraits/granny.jpg" }
   ],
 
+  /* Anyone else can join as a guest by tapping "Someone else" and
+     typing their name. Every guest gets this picture. */
+  guestPortrait: "portraits/elf.jpg",
+
   /* Show the question text on the players' phones as well as the
      answer buttons. Set to false to show only the buttons. */
   showQuestionOnPhones: true,

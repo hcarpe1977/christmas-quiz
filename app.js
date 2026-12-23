@@ -23,6 +23,7 @@ const store = {
 function portraitFor(name){
   const f = FAMILY.find(p => keyOf(p.name) === keyOf(name));
   if (f && f.portrait) return f.portrait;
+  if (S.guestPortrait) return S.guestPortrait;
   const letter = esc((String(name).trim()[0] || '?').toUpperCase());
   return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#c8102e"/><text x="50" y="66" font-family="sans-serif" font-size="48" font-weight="700" text-anchor="middle" fill="#fff">' + letter + '</text></svg>');
 }
@@ -318,8 +319,8 @@ function askWho(){
   app.innerHTML = `<div class="stack center">
     <h1>Who are you?</h1>
     <p class="big">Tap your picture</p>
-    <div class="who">${FAMILY.map((p,i) => `<button data-i="${i}"><img class="portrait" src="${esc(p.portrait || portraitFor(p.name))}" alt="">${esc(p.name)}</button>`).join('')}</div>
-    <button class="ghost" id="other">Someone else</button></div>`;
+    <div class="who">${FAMILY.map((p,i) => `<button data-i="${i}"><img class="portrait" src="${esc(p.portrait || portraitFor(p.name))}" alt="">${esc(p.name)}</button>`).join('')}${S.guestPortrait ? `<button id="other"><img class="portrait" src="${esc(S.guestPortrait)}" alt="">Someone else</button>` : ''}</div>
+    ${S.guestPortrait ? '' : '<button class="ghost" id="other">Someone else</button>'}</div>`;
   app.querySelectorAll('[data-i]').forEach(b => b.onclick = () => pick(FAMILY[Number(b.dataset.i)].name));
   document.getElementById('other').onclick = () => {
     app.innerHTML = `<div class="stack center pad"><h1>Your name</h1><input id="nm" maxlength="20" autocomplete="off" aria-label="Your name"><button class="primary" id="ok">Join</button><button class="ghost" id="back">Back</button></div>`;
